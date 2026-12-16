@@ -1,0 +1,6 @@
+{
+  "rotulo": "Cenário de exemplo: 10 mil jogadas de moeda com semente fixa",
+  "experimento": "moeda",
+  "lancamentos": 10000,
+  "semente": 122
+}

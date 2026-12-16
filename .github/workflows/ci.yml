@@ -1,0 +1,28 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  testes:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Testes
+        run: |
+          chmod +x bin/ara122
+          ./bin/ara122 --version
+          python3 -m unittest discover -s tests -v
+      - name: Demonstração determinística
+        run: ./bin/ara122 demo
+      - name: Comando principal no exemplo
+        run: ./bin/ara122 simular exemplo/cenario.json
+      - name: Gráfico determinístico
+        run: |
+          ./bin/ara122 grafico /tmp/grafico-122.svg
+          diff assets/grafico.svg /tmp/grafico-122.svg
